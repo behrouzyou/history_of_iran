@@ -1,3 +1,5 @@
+
+
 {% load static %}
 <!doctype html>
 <html lang="fa" dir="rtl"><head>
@@ -14,4 +16,40 @@
 <a href="{% url 'atlas:about' %}">درباره ما</a>
 </nav></header>
 <main>{% block content %}{% endblock %}</main>
-<footer class="wrap">نقش ایران · راهنمای بناهای تاریخی ایران</footer></body></html>
+  <footer style="margin-top:48px;background:#102f2d;color:#e8f1ef;padding:32px 0 16px;font-family:inherit;">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start;">
+
+      <div style="flex:1 1 260px;min-width:220px;">
+        <a href="{% url 'atlas:home' %}" style="display:inline-block;font-size:1.4rem;font-weight:800;color:#fff;text-decoration:none;margin-bottom:10px;">
+          نقش ایران<span style="color:#f2b84b;">●</span>
+        </a>
+        <p style="margin:0 0 12px;line-height:1.9;font-size:.95rem;color:#c9dbd8;">
+          روایتی جغرافیایی از میراث معماری و تاریخی ایران؛ برای کشف مکان‌ها، شناخت پیشینه و دیدن پیوند تاریخ با سرزمین.
+        </p>
+        <a href="{% url 'atlas:about' %}" style="color:#f2b84b;text-decoration:none;font-size:.9rem;">
+          بیشتر درباره پروژه <span aria-hidden="true">←</span>
+        </a>
+      </div>
+
+      <div style="flex:1 1 180px;min-width:160px;">
+        <h2 style="font-size:1rem;margin:0 0 12px;color:#fff;">دسترسی سریع</h2>
+        <a href="{% url 'atlas:home' %}" style="display:block;color:#c9dbd8;text-decoration:none;margin-bottom:8px;font-size:.92rem;">صفحه نخست</a>
+        <a href="{% url 'atlas:about' %}" style="display:block;color:#c9dbd8;text-decoration:none;margin-bottom:8px;font-size:.92rem;">درباره ما</a>
+      </div>
+
+      <div style="flex:1 1 240px;min-width:200px;">
+        <h2 style="font-size:1rem;margin:0 0 12px;color:#fff;">ارتباط با من</h2>
+        <a href="mailto:behrouzyou@gmail.com" dir="ltr" style="display:block;color:#c9dbd8;text-decoration:none;margin-bottom:8px;font-size:.92rem;direction:ltr;text-align:right;">behrouzyou@gmail.com</a>
+        <a href="tel:+989373007494" dir="ltr" style="display:block;color:#c9dbd8;text-decoration:none;margin-bottom:8px;font-size:.92rem;direction:ltr;text-align:right;">09373007494</a>
+        <a href="https://github.com/behrouzyou" target="_blank" rel="noopener noreferrer" style="display:block;color:#c9dbd8;text-decoration:none;margin-bottom:8px;font-size:.92rem;">
+          گیت‌هاب <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);margin-top:24px;padding-top:14px;font-size:.85rem;color:#a9c1bd;">
+      <span>طراحی و توسعه: بهروز</span>
+      <span>© {% now "Y" %} نقش ایران · استفاده با ذکر منبع</span>
+    </div>
+  </footer></body></html> 

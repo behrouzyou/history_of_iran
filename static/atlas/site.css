@@ -1,3 +1,6 @@
+
+
+
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
 :root{--ink:#153c39;--gold:#f1bc70;--line:#ddd8cb}
 *{box-sizing:border-box}
@@ -38,4 +41,4 @@ figure{margin:0 0 14px;scroll-snap-align:start}
 .prose{max-width:850px;margin:40px auto;overflow-wrap:anywhere;font-size:1.08rem}
 .prose img{max-width:100%;height:auto}
 .prose a,.card a{color:#98461e;text-decoration:underline}
-@media(max-width:780px){nav{justify-content:center;gap:8px 16px;padding:12px 0;font-size:14px}.brand{width:100%;text-align:center;margin:0}.explore,.pair,.cards{grid-template-columns:minmax(0,1fr)}#map{min-height:400px}.hero{background-position:36% center}.pair>*{height:400px}.hero p{text-shadow:0 1px 4px #111}.section{padding-top:15px}}
+@media(max-width:780px){nav{justify-content:center;gap:8px 16px;padding:12px 0;font-size:14px}.brand{width:100%;text-align:center;margin:0}.explore,.pair,.cards{grid-template-columns:minmax(0,1fr)}#map{min-height:400px}.hero{background-position:36% center}.pair>*{height:400px}.hero p{text-shadow:0 1px 4px #111}.section{padding-top:15px}} 
