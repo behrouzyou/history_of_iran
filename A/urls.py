@@ -33,8 +33,8 @@ urlpatterns = [
     
     # accounts urls
     # path("accounts/",include("accounts.urls")),
-    path('',include('chfrontend.urls',namespace =   "chfrontend")),
-    path('api/v1/',include('chbackend.urls',namespace = "chbackend")),
+    path('front/',include('chfrontend.urls',namespace =   "chfrontend")),
+    path('',include('chbackend.urls',namespace = "atlas")),
     
 
     #readiness

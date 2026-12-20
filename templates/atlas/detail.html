@@ -1,0 +1,12 @@
+{% extends 'atlas/base.html' %}{% load static %}
+{% block title %}{{ place }}{% endblock %}
+{% block scripts %}<script defer src="{% static 'atlas/leaflet.js' %}"></script><script defer src="{% static 'atlas/map.js' %}"></script>{% endblock %}
+{% block content %}<section class="wrap section"><a href="{% url 'atlas:map' %}">بازگشت به نقشه</a><h1>{{ place }}</h1>
+<div class="pair">
+{% if coords %}{{ coords|json_script:'coords' }}<div id="map" aria-label="نمای ماهواره‌ای بنا"></div>{% else %}<div class="card">مختصات ثبت نشده است.</div>{% endif %}
+<div class="gallery" tabindex="0" aria-label="گالری تصاویر">{% for i in place.images.all %}{% if i.image %}<figure><a href="{{ i.image.url }}"><img loading="lazy" src="{{ i.image.url }}" alt="{{ i.alt_text|default:place }}"></a><figcaption>{{ i.caption|default:'' }}</figcaption></figure>{% endif %}{% empty %}هنوز تصویری ثبت نشده است.{% endfor %}</div></div>
+<article class="prose">
+<h2>دربارهٔ {{ place }}</h2><p>{{ place.category }}{% if place.historical_period %} · {{ place.historical_period }}{% endif %}{% if place.construction_year %} · سال ساخت: {{ place.construction_year }}{% endif %}</p>
+<p>{{ place.city.province }} {{ place.city|default:'' }} {{ place.address|default:'' }}</p>
+{{ description|safe }}{% for title, body in articles %}<h2>{{ title }}</h2>{{ body|safe }}{% endfor %}
+{% for s in place.source.all %}{% if forloop.first %}<h3>منابع</h3>{% endif %}<p>{% if s.source_url|slice:':8' == 'https://' or s.source_url|slice:':7' == 'http://' %}<a href="{{ s.source_url }}">{{ s.source_name }}</a>{% else %}{{ s.source_name }}{% endif %} {{ s.license|default:'' }}</p>{% endfor %}</article></section>{% endblock %}

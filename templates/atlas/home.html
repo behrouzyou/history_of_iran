@@ -1,0 +1,10 @@
+{% extends 'atlas/base.html' %}
+{% block content %}
+<section class="hero"><div class="wrap"><small>فارس　/　تخت جمشید　/　کاخ تچر</small>
+<h1>ایران را از روی<br>ردّ تاریخ بخوانید</h1>
+<p>از کاخ‌های سنگی پارسه تا کاروان‌سراهای کویر، بناهای تاریخی ایران را روی نقشه پیدا کنید. عکس‌ها را ورق بزنید و داستان هر بنا را در دورهٔ خودش بخوانید.</p>
+<a class="btn" href="{% url 'atlas:map' %}">کاوش روی نقشه　←</a>　<a href="{% url 'atlas:periods' %}">مرور دوره‌ها</a></div></section>
+<section class="wrap section"><h2>تاریخ، از کجا شروع می‌شود؟</h2>
+<p>یک استان را انتخاب کنید تا ببینید از هر دوره چه بناهایی در آن به جا مانده است. یا یک نوع بنا، مثلاً پل، را روی نقشه دنبال کنید و شکل آن را در شهرهای مختلف مقایسه کنید.</p>
+<div class="cards">{% for p in featured %}<a class="card" href="{% url 'atlas:detail' p.pk %}">{% with i=p.images.all.0 %}{% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.alt_text|default:p }}">{% endif %}{% endwith %}<h3>{{ p }}</h3>{{ p.city|default:'' }} · {{ p.category }}</a>{% endfor %}</div></section>
+{% endblock %}

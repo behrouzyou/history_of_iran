@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+:root{--ink:#153c39;--gold:#f1bc70;--line:#ddd8cb}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ef;color:var(--ink);font:16px/2 Vazirmatn,Tahoma,sans-serif}
+.wrap{width:min(92%,1240px);margin:auto}
+header{background:#103633;color:white}
+nav{display:flex;align-items:center;gap:2rem;min-height:78px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}a:hover,button:hover{opacity:.82}
+.brand{margin-left:auto;color:var(--gold);font-size:1.55rem;font-weight:800}
+.hero{display:grid;align-items:center;min-height:76vh;padding:70px 0;background:linear-gradient(270deg,#082624fa,#102b2ca8 45%,#102b2c15),url(tachara.jpg) center 55%/cover;color:white}
+.hero small{color:var(--gold);font-weight:600}
+h1,h2,h3{line-height:1.55}
+.hero h1{font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.35;margin:24px 0}
+.hero p{max-width:510px;font-size:1.1rem;margin-bottom:32px}
+.section{padding:32px 0 60px;min-height:72vh}
+.hero+.section{min-height:0}
+button,select,.btn{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:white;padding:6px 14px;cursor:pointer}
+.btn{background:var(--ink);color:white;border:none;display:inline-block;padding:10px 22px;font-weight:600}
+.hero .btn{background:var(--gold);color:#142f2c}
+.cards,.explore,.pair{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:white;padding:22px;border:1px solid var(--line);border-radius:18px;overflow-wrap:anywhere}
+.card img,.gallery img,.leaflet-popup-content img{width:100%;display:block;object-fit:cover;border-radius:9px}
+.card img{height:210px}
+.explore{grid-template-columns:minmax(280px,1fr) minmax(0,2fr)}
+select{width:100%;display:block;margin:4px 0 15px}
+hr,footer{border:0;border-top:1px solid var(--line)}
+footer{padding:22px 0;color:#637271}
+#map{min-height:520px;border-radius:18px;direction:ltr;isolation:isolate}
+.leaflet-popup-content{direction:rtl;font:14px/1.7 Vazirmatn,Tahoma,sans-serif;width:205px!important}
+.province-cluster span{display:grid;place-items:center;height:100%;background:#124941;color:white;border:3px solid #f1bc70;border-radius:50%;box-shadow:0 2px 8px #0005;font:bold 15px Vazirmatn,Tahoma,sans-serif}.province-cluster:hover span{background:#91401e}
+.leaflet-popup-content img{height:110px;margin-bottom:8px}
+.leaflet-popup-content p{margin:6px 0}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair>*{height:clamp(380px,56vh,590px);min-height:0!important}
+.gallery{overflow-y:auto;scroll-snap-type:y proximity}
+figure{margin:0 0 14px;scroll-snap-align:start}
+.gallery img{max-height:50vh;object-fit:contain;background:#ebe8df}
+.prose{max-width:850px;margin:40px auto;overflow-wrap:anywhere;font-size:1.08rem}
+.prose img{max-width:100%;height:auto}
+.prose a,.card a{color:#98461e;text-decoration:underline}
+@media(max-width:780px){nav{justify-content:center;gap:8px 16px;padding:12px 0;font-size:14px}.brand{width:100%;text-align:center;margin:0}.explore,.pair,.cards{grid-template-columns:minmax(0,1fr)}#map{min-height:400px}.hero{background-position:36% center}.pair>*{height:400px}.hero p{text-shadow:0 1px 4px #111}.section{padding-top:15px}}

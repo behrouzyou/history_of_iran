@@ -1,0 +1,6 @@
+{% extends 'atlas/base.html' %}
+{% block title %}دوره‌های تاریخی{% endblock %}
+{% block content %}<section class="wrap section"><h1>دوره‌های تاریخی ایران</h1><div class="cards">
+{% for p in periods %}<article class="card"><h2>{{ p }}</h2><bdi>{{ p.start_year|default_if_none:'؟' }} — {{ p.end_year|default_if_none:'؟' }}</bdi>
+<p>{{ p.description|default:''|striptags|truncatewords:45 }}</p><a href="{% url 'atlas:map' %}?period={{ p.pk }}">بناهای این دوره روی نقشه ←</a></article>
+{% empty %}هنوز دوره‌ای ثبت نشده است.{% endfor %}</div></section>{% endblock %}

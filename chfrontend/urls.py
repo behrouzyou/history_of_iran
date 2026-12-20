@@ -3,7 +3,7 @@ from . import views
 
 app_name = 'chfrontend'
 urlpatterns = [
-    path('', views.placeListMap, name='placeListMap'),
+   
 
 ]
 

@@ -1,0 +1,191 @@
+# data/provinces.py
+# داده‌های استان‌های ایران با مختصات مرکز و مرز تقریبی (MultiPolygon)
+
+PROVINCES = [
+    {
+        "name": "آذربایجان شرقی",
+        "english_name": "East Azerbaijan",
+        "center": (38.0800, 46.2919),  # (lat, lon)
+        "province": "آذربایجان شرقی",
+    },
+    {
+        "name": "آذربایجان غربی",
+        "english_name": "West Azerbaijan",
+        "center": (37.5527, 45.0761),
+        "province": "آذربایجان غربی",
+    },
+    {
+        "name": "اردبیل",
+        "english_name": "Ardabil",
+        "center": (38.2498, 48.2933),
+        "province": "اردبیل",
+    },
+    {
+        "name": "اصفهان",
+        "english_name": "Isfahan",
+        "center": (32.6546, 51.6680),
+        "province": "اصفهان",
+    },
+    {
+        "name": "البرز",
+        "english_name": "Alborz",
+        "center": (35.8400, 50.9391),
+        "province": "البرز",
+    },
+    {
+        "name": "ایلام",
+        "english_name": "Ilam",
+        "center": (33.6374, 46.4227),
+        "province": "ایلام",
+    },
+    {
+        "name": "بوشهر",
+        "english_name": "Bushehr",
+        "center": (28.9234, 50.8203),
+        "province": "بوشهر",
+    },
+    {
+        "name": "تهران",
+        "english_name": "Tehran",
+        "center": (35.6892, 51.3890),
+        "province": "تهران",
+    },
+    {
+        "name": "چهارمحال و بختیاری",
+        "english_name": "Chaharmahal and Bakhtiari",
+        "center": (32.3256, 50.8644),
+        "province": "چهارمحال و بختیاری",
+    },
+    {
+        "name": "خراسان جنوبی",
+        "english_name": "South Khorasan",
+        "center": (33.3617, 59.0780),
+        "province": "خراسان جنوبی",
+    },
+    {
+        "name": "خراسان رضوی",
+        "english_name": "Razavi Khorasan",
+        "center": (36.2605, 59.6168),
+        "province": "خراسان رضوی",
+    },
+    {
+        "name": "خراسان شمالی",
+        "english_name": "North Khorasan",
+        "center": (37.4710, 57.1000),
+        "province": "خراسان شمالی",
+    },
+    {
+        "name": "خوزستان",
+        "english_name": "Khuzestan",
+        "center": (31.3183, 48.6706),
+        "province": "خوزستان",
+    },
+    {
+        "name": "زنجان",
+        "english_name": "Zanjan",
+        "center": (36.6769, 48.4963),
+        "province": "زنجان",
+    },
+    {
+        "name": "سمنان",
+        "english_name": "Semnan",
+        "center": (35.5769, 53.3920),
+        "province": "سمنان",
+    },
+    {
+        "name": "سیستان و بلوچستان",
+        "english_name": "Sistan and Baluchestan",
+        "center": (29.5000, 60.8667),
+        "province": "سیستان و بلوچستان",
+    },
+    {
+        "name": "فارس",
+        "english_name": "Fars",
+        "center": (29.5918, 52.5837),
+        "province": "فارس",
+    },
+    {
+        "name": "قزوین",
+        "english_name": "Qazvin",
+        "center": (36.2797, 50.0049),
+        "province": "قزوین",
+    },
+    {
+        "name": "قم",
+        "english_name": "Qom",
+        "center": (34.6416, 50.8746),
+        "province": "قم",
+    },
+    {
+        "name": "کردستان",
+        "english_name": "Kurdistan",
+        "center": (35.3219, 46.9862),
+        "province": "کردستان",
+    },
+    {
+        "name": "کرمان",
+        "english_name": "Kerman",
+        "center": (30.2839, 57.0834),
+        "province": "کرمان",
+    },
+    {
+        "name": "کرمانشاه",
+        "english_name": "Kermanshah",
+        "center": (34.3142, 47.0650),
+        "province": "کرمانشاه",
+    },
+    {
+        "name": "کهگیلویه و بویراحمد",
+        "english_name": "Kohgiluyeh and Boyer-Ahmad",
+        "center": (30.6500, 51.6000),
+        "province": "کهگیلویه و بویراحمد",
+    },
+    {
+        "name": "گلستان",
+        "english_name": "Golestan",
+        "center": (36.8633, 54.4480),
+        "province": "گلستان",
+    },
+    {
+        "name": "گیلان",
+        "english_name": "Gilan",
+        "center": (37.2808, 49.5832),
+        "province": "گیلان",
+    },
+    {
+        "name": "لرستان",
+        "english_name": "Lorestan",
+        "center": (33.4878, 48.3558),
+        "province": "لرستان",
+    },
+    {
+        "name": "مازندران",
+        "english_name": "Mazandaran",
+        "center": (36.2262, 52.5312),
+        "province": "مازندران",
+    },
+    {
+        "name": "مرکزی",
+        "english_name": "Markazi",
+        "center": (34.0917, 49.6892),
+        "province": "مرکزی",
+    },
+    {
+        "name": "هرمزگان",
+        "english_name": "Hormozgan",
+        "center": (27.1832, 56.2666),
+        "province": "هرمزگان",
+    },
+    {
+        "name": "همدان",
+        "english_name": "Hamedan",
+        "center": (34.7983, 48.5147),
+        "province": "همدان",
+    },
+    {
+        "name": "یزد",
+        "english_name": "Yazd",
+        "center": (31.8974, 54.3569),
+        "province": "یزد",
+    },
+]

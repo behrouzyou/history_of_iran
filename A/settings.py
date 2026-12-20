@@ -98,6 +98,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     'storages',
     'ckeditor',
+    'leaflet',
   
 ]
 
@@ -450,7 +451,8 @@ if not DEBUG:
         "CSRF_COOKIE_SECURE", default=True, cast=bool
     )
     SECURE_CONTENT_TYPE_NOSNIFF = True
-    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+    SECURE_REFERRER_POLICY = "no-referrer-when-downgrade"
+
     SECURE_SSL_REDIRECT = config(
         "SECURE_SSL_REDIRECT", default=False, cast=bool
     )
@@ -470,3 +472,9 @@ if not DEBUG:
 # LOGIN_REDIRECT_URL = "accounts:login"
 # LOGOUT_REDIRECT_URL = "home"
 # LOGIN_URL = "accounts:login"
+LEAFLET_CONFIG = {
+    'DEFAULT_CENTER': (34.2022718, 51.623985),
+    'DEFAULT_ZOOM': 4,
+    'MIN_ZOOM': 3,
+    'MAX_ZOOM': 18,
+}
