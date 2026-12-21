@@ -361,28 +361,41 @@ CSRF_TRUSTED_ORIGINS = config(
 )
 
 # ARVAN CLOUD OBJECT STORAGES
-AWS_SERVICE_NAME =config("AWS_SERVICE_NAME")
-AWS_ACCESS_KEY_ID =config("AWS_ACCESS_KEY_ID")
-AWS_SECRET_ACCESS_KEY =config("AWS_SECRET_ACCESS_KEY")
-AWS_S3_ENDPOINT_URL =config("AWS_S3_ENDPOINT_URL")
-AWS_BUCKET_NAME =config("AWS_BUCKET_NAME")
-AWS_LOCAL_STORAGE = f"{BASE_DIR}/aws/"
+USE_ARVAN_STORAGE = config("ARVAN", default=False, cast=bool)
 
-STORAGES = {
-    "default":{
-        "BACKEND": "storages.backends.s3.S3Storage",
-        "OPTIONS": {
-            "access_key": AWS_ACCESS_KEY_ID,
-            "secret_key": AWS_SECRET_ACCESS_KEY,
-            "endpoint_url": AWS_S3_ENDPOINT_URL,
-            "bucket_name": AWS_BUCKET_NAME,
-            "file_overwrite": False,
-        }
-    },
-    "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
-    },
-}
+if USE_ARVAN_STORAGE:
+    AWS_SERVICE_NAME =config("AWS_SERVICE_NAME")
+    AWS_ACCESS_KEY_ID =config("AWS_ACCESS_KEY_ID")
+    AWS_SECRET_ACCESS_KEY =config("AWS_SECRET_ACCESS_KEY")
+    AWS_S3_ENDPOINT_URL =config("AWS_S3_ENDPOINT_URL")
+    AWS_BUCKET_NAME =config("AWS_BUCKET_NAME")
+    AWS_LOCAL_STORAGE = f"{BASE_DIR}/aws/"
+
+    STORAGES = {
+        "default":{
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                "access_key": AWS_ACCESS_KEY_ID,
+                "secret_key": AWS_SECRET_ACCESS_KEY,
+                "endpoint_url": AWS_S3_ENDPOINT_URL,
+                "bucket_name": AWS_BUCKET_NAME,
+                "file_overwrite": False,
+            }
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        },
+    }
+else:
+    # فال‌بک به ذخیره‌سازی محلی جنگو برای محیط Local / Development
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
 
 
 # CKEDITOR
