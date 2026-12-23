@@ -4,11 +4,14 @@ from django.contrib import admin
 from django.contrib.admin.views.decorators import staff_member_required
 from django.db import connection
 from django.http import HttpResponse, HttpResponseServerError
-from django.urls import include, path
+from django.urls import include, path,re_path
 from drf_spectacular.views import (
    SpectacularAPIView,SpectacularRedocView,
    SpectacularSwaggerView,
 )
+
+from django.views.static import serve
+
 from rest_framework import permissions
 
 """ایجاد عمدی خطای تقسیم بر صفر برای بررسی ثبت خطا در Sentry."""
@@ -72,3 +75,13 @@ if settings.SHOW_SWAGGER:
         ]
 
 
+if not settings.DEBUG and not settings.USE_ARVAN_STORAGE:
+    urlpatterns += [
+        re_path(
+            r"^media/place_images/(?P<path>.*)$",
+            serve,
+            {
+                "document_root": settings.MEDIA_ROOT / "place_images",
+            },
+        ),
+    ]
