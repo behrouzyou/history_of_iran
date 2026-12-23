@@ -1,10 +1,76 @@
 {% extends 'atlas/base.html' %}
+{% load static %}
+{% block title %}تخت جمشید{% endblock %}
+{% block navigation %}{% endblock %}
+{% block scripts %}
+<script defer src="{% static 'atlas/home.js' %}"></script>
+{% endblock %}
 {% block content %}
-<section class="hero"><div class="wrap"><small>فارس　/　تخت جمشید　/　کاخ تچر</small>
-<h1>ایران را از روی<br>ردّ تاریخ بخوانید</h1>
-<p>از کاخ‌های سنگی پارسه تا کاروان‌سراهای کویر، بناهای تاریخی ایران را روی نقشه پیدا کنید. عکس‌ها را ورق بزنید و داستان هر بنا را در دورهٔ خودش بخوانید.</p>
-<a class="btn" href="{% url 'atlas:map' %}">کاوش روی نقشه　←</a>　<a href="{% url 'atlas:periods' %}">مرور دوره‌ها</a></div></section>
-<section class="wrap section"><h2>تاریخ، از کجا شروع می‌شود؟</h2>
-<p>یک استان را انتخاب کنید تا ببینید از هر دوره چه بناهایی در آن به جا مانده است. یا یک نوع بنا، مثلاً پل، را روی نقشه دنبال کنید و شکل آن را در شهرهای مختلف مقایسه کنید.</p>
-<div class="cards">{% for p in featured %}<a class="card" href="{% url 'atlas:detail' p.pk %}">{% with i=p.images.all.0 %}{% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.alt_text|default:p }}">{% endif %}{% endwith %}<h3>{{ p }}</h3>{{ p.city|default:'' }} · {{ p.category }}</a>{% endfor %}</div></section>
+<section class="vista">
+  <div class="frame">
+    {% include 'atlas/navigation.html' with active='home' %}
+    <div class="panels">
+      <div class="intro">
+        <span class="latin" lang="en">PERSEPOLIS</span>
+        <h1>تخت جمشید</h1>
+        <span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> ایران، فارس، مرودشت</span>
+        <p>از دروازهٔ ملل تا پلکان آپادانا،<br>در پایتخت هخامنشیان قدم بزنید.</p>
+        <div class="glass sights">
+          <div class="bar">دیدنی‌های تخت جمشید</div>
+          <button data-story="0"><img src="{% static 'atlas/persepolis.png' %}" alt="">دروازهٔ ملل<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+          <button data-story="1"><img src="{% static 'atlas/tachara.jpg' %}" alt="">کاخ تچر<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+          <button data-story="2"><img src="{% static 'atlas/persepolis.png' %}" alt="">پلکان سنگی<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+        </div>
+      </div>
+      <aside>
+        <div class="glass local">
+          وقت محلی مرودشت
+          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 3"/></svg><time dir="ltr"></time></div>
+          <span id="today"></span>
+        </div>
+        <a class="glass mini" href="{% url 'atlas:map' %}">
+          <span class="bar">کاوش روی نقشه <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></span>
+          <svg viewBox="0 0 220 140" aria-hidden="true">
+            <defs><pattern id="roads" width="44" height="37" patternTransform="rotate(-26)" patternUnits="userSpaceOnUse">
+              <path d="M0 0H44V37H0ZM10 0V25H44M23 0V37M0 12H44M33 12V25" stroke="#ffd59f" stroke-width=".65" opacity=".35"/>
+            </pattern></defs>
+            <path fill="url(#roads)" stroke="none" d="M0 0H220V140H0Z"/>
+            <path d="M0 79Q76 24 122 86T220 88M78 0L103 54 92 99 125 140" stroke="#efb373" opacity=".5"/>
+            <g class="route"><path d="M36 108q35-32 62-11t20-18Q99 53 165 51"/>
+            <path transform="translate(147 18) scale(1.5)" d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/><circle cx="36" cy="108" r="4" fill="white"/></g>
+          </svg>
+        </a>
+      </aside>
+    </div>
+    <div class="dock">
+      <a class="glass" href="{% url 'atlas:periods' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg> دوره‌های تاریخی</a>
+      <a class="glass primary" href="{% url 'atlas:map' %}">کاوش روی نقشه <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a>
+      <button class="glass" data-story="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg> راهنمای بازدید</button>
+    </div>
+  </div>
+  <button class="bot" data-story="3" aria-label="دستیار راهنمای تخت جمشید" aria-haspopup="dialog">
+    <span class="head"><span class="face"><i></i><i></i></span></span>
+  </button>
+  <dialog aria-labelledby="story-title">
+    <form method="dialog"><button aria-label="بستن">×</button></form>
+    <h2 id="story-title"></h2>
+    <p></p>
+    <button class="glass next"></button>
+  </dialog>
+</section>
+{% if featured %}
+<section class="wrap section highlights">
+  <h2>بناهای منتخب ایران</h2>
+  <div class="cards">
+    {% for place in featured %}
+      <a class="card" href="{% url 'atlas:detail' place.pk %}">
+        {% with photo=place.images.all.0 %}
+          {% if photo.image %}<img loading="lazy" src="{{ photo.image.url }}" alt="{{ photo.alt_text|default:place }}">{% endif %}
+        {% endwith %}
+        <h3>{{ place }}</h3>{{ place.city|default:'' }} · {{ place.category }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

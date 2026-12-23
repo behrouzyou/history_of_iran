@@ -1,0 +1,117 @@
+body { background:#101b29; color:white }
+.highlights { min-height:0 }
+.highlights .card { color:var(--ink) }
+.vista {
+  --warm:#ffcf89;
+  padding:clamp(10px,2vw,32px);
+  background:linear-gradient(180deg,#07142588,transparent 35%,transparent 66%,#070f1dbb),
+    linear-gradient(90deg,#07142955,transparent 35% 62%,#061329bb),
+    url(persepolis.png) center / cover;
+}
+.frame {
+  min-height:calc(100svh - 2 * clamp(10px,2vw,32px));
+  border:1px solid #ffffff65;
+  box-shadow:inset 0 1px 1px #ffffff45,inset 0 0 38px #ffffff0b;
+  border-radius:32px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:clamp(16px,2.5vh,34px) 3vw 3.5vh; gap:3vh;
+}
+.vista svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linejoin:round; stroke-linecap:round }
+.vista button { background:none; border:none; padding:0; min-height:44px }
+.vista :is(a,button) { transition:background-color .2s,box-shadow .2s,transform .2s }
+.vista :is(a,button):hover { opacity:1; color:var(--warm) }
+.vista :focus-visible { outline:3px solid var(--warm); outline-offset:3px }
+.mast,.panels,.bar,.sights button { display:flex; align-items:center; justify-content:space-between }
+.mast { position:relative; z-index:2 }
+.wordmark,.location,.dock,.dock>* ,.local div { display:flex; align-items:center; gap:10px }
+.wordmark { font-size:1.4rem; color:var(--warm); font-weight:800 }
+.wordmark svg { width:34px; height:34px }
+.mast nav { position:absolute; left:50%; transform:translateX(-50%); min-height:0; gap:1.4vw; flex-wrap:nowrap; white-space:nowrap }
+.mast nav a { display:grid; justify-items:center; gap:3px; padding:6px 12px; border-radius:14px; font-size:14px; text-shadow:0 1px 5px #000 }
+.mast [aria-current],.mast nav a:hover { background:#75442580; box-shadow:0 0 15px #ffbf8077,inset 0 0 0 1px var(--warm),inset 0 0 10px #ffc48555; color:#ffe0ae }
+.vista .glass,.vista dialog {
+  background:linear-gradient(125deg,#ffffff20,#ffffff04),#14203468;
+  backdrop-filter:blur(17px); border:1px solid #ffffff50; border-radius:21px;
+  box-shadow:inset 0 1px #ffffff26,0 10px 32px #01071324;
+}
+.vista .favorite { display:grid; place-items:center; width:46px; border-radius:50% }
+.favorite[aria-pressed=true] svg { fill:var(--warm); color:var(--warm) }
+.toggle { display:none }
+.panels { align-items:flex-start; margin-block:2vh auto }
+.intro { text-shadow:0 2px 12px #000a }
+.latin { font:14px Georgia,serif; letter-spacing:.32em; color:var(--warm) }
+.intro h1 { font-size:clamp(42px,5.2vw,88px); margin:0; line-height:1.5 }
+.location svg { width:19px; color:var(--warm) }
+.intro p { margin:1.4vh 0 2vh; line-height:1.85 }
+.sights { padding:10px 16px; text-shadow:none; max-width:315px; min-width:255px }
+.bar { font-weight:600; padding:2px 0 8px; border-bottom:1px solid #ffffff30 }
+.sights button { width:100%; gap:12px; margin-block:9px; font-size:15px }
+.sights img { width:74px; height:clamp(44px,6.6vh,76px); object-fit:cover; border-radius:11px }
+.sights button:last-child img { object-fit:none; object-position:57% 87% }
+.sights svg,.bar svg { margin-right:auto; width:18px; color:var(--warm) }
+.panels aside { width:clamp(205px,17vw,290px); display:grid; gap:16px }
+.local,.mini .bar { padding:14px 18px; font-size:15px }
+.local div { font-size:2rem; gap:16px; line-height:1.6 }
+.local svg { color:var(--warm); width:34px; height:34px }
+.local span { font-size:14px }
+.mini { overflow:hidden }
+.mini>svg { display:block; width:100%; height:auto; background:#161a2490 }
+.route { stroke:#ffd98e; stroke-width:2.3; filter:drop-shadow(0 0 5px #ff9c30) }
+.dock { justify-content:center; gap:14px; margin-top:2vh }
+.vista .dock>* { padding:16px 2vw; min-height:68px; justify-content:center }
+.vista .primary { background:linear-gradient(120deg,#d89140d9,#85410dcc); border-color:#ffc87d; box-shadow:inset 0 0 14px #ffca7655,0 0 22px #ff981e44; font-weight:600 }
+.dock>*:hover,.mini:hover { transform:translateY(-3px); background-color:#142034bb }
+
+.vista .bot { position:fixed; bottom:6vh; left:5vw; z-index:3; width:72px; height:72px; perspective:220px }
+.head,.face { display:flex; align-items:center; justify-content:center }
+.head {
+  position:relative; height:54px; border-radius:49% 49% 43% 43%;
+  background:linear-gradient(#fff9e3,#e5b26a); box-shadow:inset 0 -4px 5px #7a3803aa,0 6px 22px #10090866,0 0 24px #ffbb5755;
+  transform:rotateY(var(--yaw,0deg)) rotateX(var(--pitch,0deg)); transition:transform .22s ease-out;
+  animation:hovering 3.6s ease-in-out infinite;
+}
+.head:before { content:""; position:absolute; top:-12px; width:7px; height:7px; border-radius:50%; background:#ffdb8e; box-shadow:0 0 10px orange,0 6px 0 -2px #ffd686 }
+.face { width:80%; height:70%; border-radius:20px; background:#101e30; gap:13px }
+.face i { background:#ffdf8f; box-shadow:0 0 9px #ffbc48; width:7px; height:14px; border-radius:8px; translate:var(--dx,0) var(--dy,0); transition:translate .15s; animation:blink 5s infinite }
+@keyframes hovering { 50% { translate:0 -8px } }
+@keyframes blink { 0%,93%,97%,100% { scale:1 } 95% { scale:1 .1 } }
+.vista dialog { background-color:#0f1b2aeb; width:min(92%,440px); color:white; padding:24px }
+.vista dialog::backdrop { background:#020b1888 }
+.vista dialog button { min-width:44px; color:var(--warm) }
+.vista dialog form { float:left; font-size:24px }
+.vista dialog h2 { margin:6px 0 }
+.vista .next { padding:6px 18px }
+@media (max-width:900px) {
+  .mast nav { gap:0 }
+  .vista .bot { left:3vw; bottom:16px; width:60px }
+  .head { height:47px }
+  .vista .dock>* { font-size:14px; padding:12px; gap:6px }
+}
+@media (max-width:740px) {
+  .vista { background-position:54% center; background-color:#101b29; background-size:100% 100%,100% 100%,auto 76svh; background-position:center,center,52% top; background-repeat:no-repeat }
+  .frame { padding:16px 14px 24px; gap:18px; border-radius:24px }
+  .wordmark { font-size:18px; margin-left:auto }
+  .mast { gap:10px }
+  .toggle { display:grid; place-items:center; width:44px }
+  .mast nav { display:none; top:56px; background:#121e30f5; border-radius:18px; width:100%; padding:10px; grid-template-columns:1fr 1fr }
+  .mast nav.open { display:grid }
+  .panels { flex-direction:column; margin:0; gap:14px }
+  .intro { width:100% }
+  .intro p { font-size:14px; margin-bottom:clamp(135px,26svh,300px) }
+  .sights { max-width:none; min-width:0; background-color:#142034bb!important }
+  .panels aside { width:100%; grid-template-columns:1fr 1fr; gap:8px }
+  .mini .bar,.local { font-size:12px; padding:10px }
+  .local div { font-size:23px; gap:8px }
+  .local span { font-size:12px }
+  .mini>svg { height:82px }
+  .dock { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 }
+  .vista .dock>* { font-size:13px; min-height:52px; padding:6px }
+  .dock .primary { grid-column:1/-1; grid-row:1 }
+  .vista .bot { bottom:10px; left:8px; width:52px; height:52px }
+  .head { height:41px }
+  .face { gap:8px }
+  .face i { width:5px; height:10px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vista * { animation:none!important; transition:none!important }
+}

@@ -1,6 +1,22 @@
 {% extends 'atlas/base.html' %}
 {% block title %}دوره‌های تاریخی{% endblock %}
-{% block content %}<section class="wrap section"><h1>دوره‌های تاریخی ایران</h1><div class="cards">
-{% for p in periods %}<article class="card"><h2>{{ p }}</h2><bdi>{{ p.start_year|default_if_none:'؟' }} — {{ p.end_year|default_if_none:'؟' }}</bdi>
-<p>{{ p.description|default:''|striptags|truncatewords:45 }}</p><a href="{% url 'atlas:map' %}?period={{ p.pk }}">بناهای این دوره روی نقشه ←</a></article>
-{% empty %}هنوز دوره‌ای ثبت نشده است.{% endfor %}</div></section>{% endblock %}
+{% block content %}
+<section class="wrap section">
+  <span class="eyebrow">خط زمان</span>
+  <h1>دوره‌های تاریخی ایران</h1>
+  <div class="timeline">
+    {% for period in periods %}
+      <article class="card era">
+        <div>
+          <bdi dir="ltr">{{ period.start_year|default_if_none:'؟' }} — {{ period.end_year|default_if_none:'؟' }}</bdi>
+          <h2>{{ period }}</h2>
+        </div>
+        <p>{{ period.description|default:''|striptags|truncatewords:45 }}</p>
+        <a class="btn" href="{% url 'atlas:map' %}?period={{ period.pk }}">بناهای این دوره روی نقشه ←</a>
+      </article>
+    {% empty %}
+      <div class="card">هنوز دوره‌ای ثبت نشده است. <a href="{% url 'atlas:map' %}">همهٔ بناها روی نقشه ←</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

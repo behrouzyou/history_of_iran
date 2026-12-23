@@ -1,0 +1,13 @@
+    <div class="mast">
+      <a class="wordmark" href="{% url 'atlas:home' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg> نقش ایران</a>
+      <nav id="destinations" aria-label="منوی اصلی">
+        <a href="{% url 'atlas:home' %}"{% if active == 'home' %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>خانه</a>
+        <a href="{% url 'atlas:map' %}"{% if active == 'map' or active == 'detail' %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>نقشه</a>
+        <a href="{% url 'atlas:periods' %}"{% if active == 'periods' %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>دوره‌های تاریخی</a>
+        <a href="{% url 'atlas:about' %}"{% if active == 'about' %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.5"/></svg>درباره ما</a>
+      </nav>
+      {% if active == 'home' %}
+      <button class="favorite glass" aria-label="ذخیره تخت جمشید" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C-10 6 8-2 12 7c4-9 22-1 0 14Z"/></svg></button>
+      {% else %}<a class="back-home glass" href="{% url 'atlas:home' %}">تخت جمشید ←</a>{% endif %}
+      <button class="toggle" aria-label="منو" aria-controls="destinations" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>

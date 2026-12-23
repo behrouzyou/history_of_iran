@@ -1,12 +1,13 @@
 {% extends 'atlas/base.html' %}{% load static %}
 {% block title %}بناهای تاریخی{% endblock %}
 {% block scripts %}<script defer src="{% static 'atlas/leaflet.js' %}"></script><script defer src="{% static 'atlas/map.js' %}"></script>{% endblock %}
-{% block content %}<section class="wrap section"><h1>نقشهٔ بناهای تاریخی</h1>
-<div class="explore"><aside class="card">
+{% block content %}<section class="wrap section"><span class="eyebrow">اطلس ایران</span><h1>نقشهٔ بناهای تاریخی</h1>
+<div class="explore"><aside class="card filters">
+<div class="filter-title"><h2>فیلتر بناها</h2><button id="reset">پاک کردن فیلترها</button></div>
 <label>استان<select id="province"><option value="">همهٔ استان‌ها</option></select></label>
 <label>قدمت (دورهٔ تاریخی)<select id="historical_period"><option value="">همهٔ دوره‌ها</option></select></label>
 <label>دسته‌بندی<select id="category"><option value="">همهٔ دسته‌ها</option></select></label>
-<button id="reset">پاک کردن فیلترها</button><p id="count" role="status">در حال دریافت بناها…</p>
-<hr><strong id="selected">یک بنا را انتخاب کنید</strong><p id="distance" role="status">برای نمایش فاصلهٔ مستقیم، موقعیت خود را فعال کنید.</p>
-<button class="btn" id="locate">دریافت موقعیت من</button></aside>
+<p id="count" role="status">در حال دریافت بناها…</p>
+</aside><div class="card locator"><strong id="selected">یک بنا را انتخاب کنید</strong><p id="distance" role="status">برای نمایش فاصلهٔ مستقیم، موقعیت خود را فعال کنید.</p>
+<button class="btn" id="locate">دریافت موقعیت من</button></div>
 <div id="map" data-provinces="{% static 'atlas/provinces.geojson' %}" data-api="{% url 'atlas:markers' %}" aria-label="نقشه ایران"></div></div></section>{% endblock %}

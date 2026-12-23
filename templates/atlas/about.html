@@ -1,92 +1,30 @@
 {% extends 'atlas/base.html' %}
-
-{% block title %}درباره ما | نقش ایران{% endblock %}
-
+{% load static %}
+{% block title %}دربارهٔ نقش ایران{% endblock %}
 {% block content %}
-<main class="about-page">
-  <section class="about-hero">
-    <div class="wrap about-hero-inner">
-      <div class="about-kicker"><span></span> داستان یک سرزمین، از نگاه نقشه</div>
-      <h1>تاریخ ایران را<br><em>روی نقشه</em> کشف کن.</h1>
-      <p>نقش ایران تلاشی است برای پیوند دادن جغرافیا، معماری و تاریخ؛ تا بناهای ارزشمند ایران فقط نام‌هایی در کتاب‌ها نباشند و بتوان آن‌ها را روی نقشه پیدا کرد، شناخت و درباره‌شان بیشتر دانست.</p>
-      <a class="about-hero-cta" href="/">رفتن به نقشه <span aria-hidden="true">←</span></a>
-      <div class="about-hero-mark" aria-hidden="true">IRAN<br><b>میراث ماندگار</b></div>
-    </div>
-  </section>
-
-  <section class="wrap about-intro">
-    <div class="about-section-label">01 / درباره پروژه</div>
-    <div class="about-intro-copy">
-      <h2>هر بنا، بخشی از حافظهٔ این سرزمین است.</h2>
-      <p>در نقش ایران، مکان‌های تاریخی را از دریچهٔ جغرافیا دنبال می‌کنیم. هر نقطه روی نقشه می‌تواند دریچه‌ای باشد به اطلاعات یک بنا؛ از نام و موقعیت جغرافیایی تا تصاویر، پیشینه و منابع مرتبط. هدف پروژه، ساخت تجربه‌ای ساده و قابل‌دسترسی برای آشنایی عمیق‌تر با میراث فرهنگی ایران است.</p>
-    </div>
-  </section>
-
-  <section class="about-feature-wrap">
-    <div class="wrap about-features">
-      <article class="about-feature-card">
-        <span class="feature-number">01</span>
-        <div class="feature-symbol" aria-hidden="true">⌖</div>
-        <h3>کشف روی نقشه</h3>
-        <p>مکان‌های تاریخی را در بستر جغرافیایی‌شان ببینید و برای شناخت هر نقطه، وارد صفحهٔ اختصاصی آن شوید.</p>
-      </article>
-      <article class="about-feature-card">
-        <span class="feature-number">02</span>
-        <div class="feature-symbol" aria-hidden="true">▤</div>
-        <h3>روایت و پیشینه</h3>
-        <p>اطلاعات هر بنا در کنار تصاویر و منابع گردآوری می‌شود تا شناخت مکان، فراتر از دیدن یک نام روی نقشه باشد.</p>
-      </article>
-      <article class="about-feature-card">
-        <span class="feature-number">03</span>
-        <div class="feature-symbol" aria-hidden="true">◎</div>
-        <h3>تجربه‌ای تعاملی</h3>
-        <p>با انتخاب نقاط و استفاده از امکانات نقشه، ارتباط میان مکان‌ها و موقعیت جغرافیایی آن‌ها را بهتر درک کنید.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap about-privacy">
-    <div class="about-section-label">02 / شفافیت و حریم خصوصی</div>
-    <div>
+<section class="wrap section about">
+  <div class="about-cover">
+    <span class="eyebrow">دربارهٔ نقش ایران</span>
+    <h1>هر بنا، بخشی از حافظهٔ<br>این سرزمین است.</h1>
+    <p>در نقش ایران می‌توانید از یک نقطه روی نقشه به داستان یک بنا برسید. عکس‌ها و منابعش را ببینید و ردّ معماری همان دوره را در شهرهای دیگر دنبال کنید.</p>
+    <a class="btn" href="{% url 'atlas:map' %}">کاوش روی نقشه ←</a>
+    <a href="{% url 'atlas:periods' %}">مرور دوره‌ها ←</a>
+  </div>
+  <div class="about-grid">
+    <article class="card">
+      <span class="eyebrow">حریم خصوصی</span>
       <h2>نقشه چطور کار می‌کند؟</h2>
       <p>فقط بناهای منتشرشده‌ای که مختصات جغرافیایی مشخص دارند روی نقشه نمایش داده می‌شوند. در صورت اجازهٔ شما، مرورگر فاصلهٔ مستقیم تا بنای انتخابی را محاسبه می‌کند؛ مختصات موقعیت شما برای این محاسبه به سرور پروژه ارسال نمی‌شود. خود نقشه و کاشی‌های آن از سرویس‌های نقشهٔ بیرونی دریافت می‌شوند.</p>
-    </div>
-  </section>
-
-  <section class="about-credit">
-    <div class="wrap about-credit-inner">
-      <div>
-        <div class="about-section-label">03 / اعتبار تصاویر</div>
-        <h2>احترام به سازندگان اثر</h2>
-        <p>تصویر شاخص صفحهٔ نخست، نمای کاخ تچر در تخت جمشید است؛ عکاس: Laurens R. Krol. این تصویر با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) منتشر شده و در سایت با برش نمایشی و لایهٔ تیره استفاده می‌شود.</p>
-        <div class="credit-links">
+    </article>
+    <article class="card">
+      <span class="eyebrow">اعتبار تصاویر</span>
+      <h2>از دروازهٔ ملل تا کاخ تچر</h2>
+      <p>نمای غروب تخت جمشید با هوش مصنوعی ساخته شده است. عکس کاخ تچر اثر Laurens R. Krol است و با برش نمایشی استفاده می‌شود.</p>
+      <div class="credit-links">
           <a href="https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" target="_blank" rel="noopener noreferrer">مشاهدهٔ تصویر اصلی ↗</a>
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">متن مجوز CC BY 4.0 ↗</a>
         </div>
-      </div>
-      <div class="about-credit-stamp" aria-hidden="true"><span>IRAN</span><b>تاریخ<br>زنده است</b></div>
-    </div>
-  </section>
-
-  <section class="wrap about-contact">
-    <div>
-      <div class="about-section-label">04 / در تماس باشیم</div>
-      <h2>پیشنهاد یا پرسشی داری؟</h2>
-      <p>برای ارتباط، ارائهٔ پیشنهاد یا گفت‌وگو دربارهٔ پروژه می‌توانی از راه‌های زیر با من در تماس باشی.</p>
-    </div>
-    <div class="about-contact-list">
-      <a href="mailto:behrouzyou@gmail.com"><span>ایمیل</span><b dir="ltr">behrouzyou@gmail.com</b><i>↗</i></a>
-      <a href="tel:+989373007494"><span>تلفن</span><b dir="ltr">09373007494</b><i>↗</i></a>
-      <a href="https://github.com/behrouzyou" target="_blank" rel="noopener noreferrer"><span>گیت‌هاب</span><b dir="ltr">github.com/behrouzyou</b><i>↗</i></a>
-    </div>
-  </section>
-</main>
-{% endblock content %}
-
-
-{% comment %} {% extends 'atlas/base.html' %}
-{% block title %}درباره ما{% endblock %}
-{% block content %}<article class="wrap section prose"><h1>دربارهٔ نقش ایران</h1>
-<p>نقش ایران راهنمایی برای شناخت معماری و تاریخ ایران از راه جغرافیاست. هر نقطه روی نقشه به صفحه‌ای می‌رسد که عکس‌ها، پیشینه و منابع یک بنا را کنار هم می‌آورد.</p>
-<h2>نقشه چطور کار می‌کند؟</h2><p>فقط بناهای منتشرشده با مختصات مشخص روی نقشه دیده می‌شوند. با اجازهٔ شما، مرورگر فاصلهٔ مستقیم تا بنای انتخابی را محاسبه می‌کند. مختصات شما به سرور ما ارسال نمی‌شود. تصویر نقشه از سرویس‌های نقشهٔ بیرونی دریافت می‌شود.</p>
-<h2>تصویر صفحهٔ نخست</h2><p>کاخ تچر، عکس از <a href="https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg">Laurens R. Krol</a>، با مجوز <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>، با برش نمایشی و لایهٔ تیره.</p></article>{% endblock %} {% endcomment %}
+    </article>
+  </div>
+</section>
+{% endblock %}
