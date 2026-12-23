@@ -479,6 +479,8 @@ if not DEBUG:
     SECURE_HSTS_PRELOAD = config(
         "SECURE_HSTS_PRELOAD", default=False, cast=bool
     )
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 
 # Authentication
 # AUTH_USER_MODEL = "accounts.User"
