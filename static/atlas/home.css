@@ -6,7 +6,7 @@ body { background:#101b29; color:white }
   padding:clamp(10px,2vw,32px);
   background:linear-gradient(180deg,#07142588,transparent 35%,transparent 66%,#070f1dbb),
     linear-gradient(90deg,#07142955,transparent 35% 62%,#061329bb),
-    url(persepolis.png) center / cover;
+    var(--landmark) center / cover;
 }
 .frame {
   min-height:calc(100svh - 2 * clamp(10px,2vw,32px));

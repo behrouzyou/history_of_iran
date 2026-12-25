@@ -196,14 +196,16 @@ const pin = {color:'#fff', fillColor:'#ae491b', fillOpacity:1, weight:2, radius:
       .replace(/[\s\u200c]+/g,' ').trim().replace(/^استان /,'');
   }
   async function load() {
+    const boundaries = fetch(el('map').dataset.provinces)
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null);
     const response = await fetch(el('map').dataset.api,{headers:{Accept:'application/json'}});
     if (!response.ok) throw Error(response.status);
     rows = (await response.json()).features.filter(f => f.geometry?.coordinates?.length === 2);
     const period = new URLSearchParams(location.search).get('period');
     try {
-      const res = await fetch(el('map').dataset.provinces);
-      if (!res.ok) throw Error(res.status);
-      for (const feature of (await res.json()).features) {
+      const data = await boundaries;
+      for (const feature of data?.features || []) {
         const name = feature.properties.fa;
         if (!borders.has(name)) {
           const layer = L.geoJSON(null,{interactive:false,style:{color:'#17665c',weight:2,fillOpacity:0.06}});

@@ -5,7 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}خانه{% endblock %} | نقش ایران</title>
+  <link rel="preload" as="image" href="{% static 'atlas/persepolis-960.jpg' %}" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="{% static 'atlas/persepolis-1672.jpg' %}" media="(width > 768px)" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&amp;display=swap" media="print" onload="this.media='all'">
+  {% if request.resolver_match.url_name == 'map' or coords %}
   <link rel="stylesheet" href="{% static 'atlas/leaflet.css' %}">
+  {% endif %}
   <link rel="stylesheet" href="{% static 'atlas/site.css' %}">
   <link rel="stylesheet" href="{% static 'atlas/home.css' %}">
   <script defer src="{% static 'atlas/navigation.js' %}"></script>

@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+:root { --landmark:url(persepolis-1672.jpg) }
+@media (max-width:768px) { :root { --landmark:url(persepolis-960.jpg) } }
 .leaflet-popup-content{direction:rtl;font:14px/1.7 Vazirmatn,Tahoma,sans-serif;width:205px!important}
 .province-cluster span{display:grid;place-items:center;height:100%;background:#124941;color:white;border:3px solid #f1bc70;border-radius:50%;box-shadow:0 2px 8px #0005;font:bold 15px Vazirmatn,Tahoma,sans-serif}.province-cluster:hover span{background:#91401e}
 .leaflet-popup-content img{height:110px;margin-bottom:8px}
@@ -9,7 +10,7 @@ body { margin:0; font:16px/2 Vazirmatn,Tahoma,sans-serif }
 body:has(.inner-header) { isolation:isolate }
 body:has(.inner-header)::before {
   content:""; position:fixed; inset:0; z-index:-1;
-  background:linear-gradient(110deg,#0c162b88,#101d31ed 90%),linear-gradient(transparent,#101b29 99%),url(persepolis.png) center/cover;
+  background:linear-gradient(110deg,#0c162b88,#101d31ed 90%),linear-gradient(transparent,#101b29 99%),var(--landmark) center/cover;
 }
 .wrap { width:min(90%,1240px); margin:auto }
 .vista.inner-header { background:none; padding:22px 5vw 0; position:relative; z-index:5 }

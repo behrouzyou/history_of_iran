@@ -1,4 +1,6 @@
 import nh3
+from django.db.models import Exists, OuterRef
+from django.views.decorators.cache import cache_page
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse
 from rest_framework import serializers
@@ -6,7 +8,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from .models import Place, HistoricalPeriod
+from .models import Place, PlaceImage, HistoricalPeriod
 from .serializers import PlaceMapSerializer, PlaceDetailSerializer
 
 
@@ -15,9 +17,15 @@ def public():
         'city', 'category', 'historical_period').prefetch_related('images')
 
 
+@cache_page(60, key_prefix='atlas-home-v2')
 def home(request):
-    return render(request, 'atlas/home.html', {'featured': public().filter(
-        images__isnull=False).distinct().order_by('-updated_at', 'pk')[:3]})
+    images = PlaceImage.objects.filter(place_id=OuterRef('pk'))
+    featured = (Place.objects.filter(Exists(images), active=True, is_published=True)
+                .select_related('city', 'category')
+                .only('name', 'english_name', 'city__name', 'city__english_name',
+                      'category__name', 'category__english_name')
+                .prefetch_related('images').order_by('-updated_at', 'pk')[:3])
+    return render(request, 'atlas/home.html', {'featured': featured})
 
 
 def periods(request):
