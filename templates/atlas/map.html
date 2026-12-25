@@ -10,4 +10,7 @@
 <p id="count" role="status">در حال دریافت بناها…</p>
 </aside><div class="card locator"><strong id="selected">یک بنا را انتخاب کنید</strong><p id="distance" role="status">برای نمایش فاصلهٔ مستقیم، موقعیت خود را فعال کنید.</p>
 <button class="btn" id="locate">دریافت موقعیت من</button></div>
-<div id="map" data-provinces="{% static 'atlas/provinces.geojson' %}" data-api="{% url 'atlas:markers' %}" aria-label="نقشه ایران"></div></div></section>{% endblock %}
+<link rel="stylesheet" href="{% static 'atlas/map-loading.css' %}">
+<div id="map" data-provinces="{% static 'atlas/provinces.geojson' %}" data-api="{% url 'atlas:markers' %}" aria-label="نقشه ایران">
+  <div class="map-loading" role="status" dir="rtl"><span>در حال دریافت بناها…</span></div>
+</div></div></section>{% endblock %}

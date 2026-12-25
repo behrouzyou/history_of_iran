@@ -238,5 +238,7 @@ const pin = {color:'#fff', fillColor:'#ae491b', fillOpacity:1, weight:2, radius:
     };
     render();
   }
-  load().catch(() => { el('count').textContent = 'بارگذاری بناها ناموفق بود. صفحه را دوباره بارگذاری کنید.'; });
+  load()
+    .catch(() => { el('count').textContent = 'بارگذاری بناها ناموفق بود. صفحه را دوباره بارگذاری کنید.'; })
+    .finally(() => el('map').querySelector('.map-loading').remove());
 })();
